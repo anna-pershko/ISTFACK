@@ -1,0 +1,45 @@
+﻿I'm sorry, but an uncaught exception occurred.
+
+While running game code:
+  File "game/script.rpy", line 387, in script
+    play music bug loop
+  File "game/script.rpy", line 387, in <module>
+    play music bug loop
+                ^^^    
+NameError: name 'bug' is not defined. Did you mean: 'bugr'?
+
+-- Full Traceback ------------------------------------------------------------
+
+Traceback (most recent call last):
+  File "game/script.rpy", line 387, in script
+    play music bug loop
+  File "renpy/ast.py", line 2242, in execute
+    self.call("execute")
+    ~~~~~~~~~^^^^^^^^^^^
+  File "renpy/ast.py", line 2196, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/common/000statements.rpy", line 131, in execute_play_music
+    _audio_eval(p["file"]),
+    ~~~~~~~~~~~^^^^^^^^^^^ 
+  File "renpy/common/000statements.rpy", line 39, in _audio_eval
+    return eval(expr, locals=store.audio.__dict__)
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1305, in py_eval
+    return py_eval_bytecode(code, globals, locals)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1298, in py_eval_bytecode
+    return eval(bytecode, globals, locals)
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/script.rpy", line 387, in <module>
+    play music bug loop
+                ^^^    
+NameError: name 'bug' is not defined. Did you mean: 'bugr'?
+
+Windows-11-10.0.26200-SP0 AMD64
+Ren'Py 8.5.3.26022001+nightly
+ISTFACK 1.0
+Fri May  8 17:59:54 2026
